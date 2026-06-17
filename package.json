@@ -1,0 +1,28 @@
+{
+  "name": "cf-voice-rooms",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "npx tsc -b && npx vite build",
+    "preview": "vite preview",
+    "api:server": "node server/server.mjs",
+    "worker:dev": "wrangler dev worker/index.ts",
+    "deploy": "npm run build && wrangler deploy"
+  },
+  "dependencies": {
+    "@cloudflare/realtimekit-react": "1.1.1",
+    "@cloudflare/realtimekit-react-ui": "1.1.1",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "typescript": "~5.7.2",
+    "vite": "^6.0.3"
+  },
+  "devDependencies": {
+    "wrangler": "^3.99.0"
+  }
+}

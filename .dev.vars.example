@@ -1,0 +1,8 @@
+CF_ACCOUNT_ID=вставьте_account_id_сюда
+RTK_APP_ID=вставьте_app_id_сюда
+CF_API_TOKEN=вставьте_cf_api_token_сюда
+RTK_PRESET_NAME=group_call_host
+RECORDING_NOTIFY_EMAIL=you@example.com
+RECORDING_WEBHOOK_SECRET=вставьте_секрет_вебхука_сюда
+RESEND_API_KEY=вставьте_resend_api_key_сюда
+RESEND_FROM="Your App <noreply@example.com>"

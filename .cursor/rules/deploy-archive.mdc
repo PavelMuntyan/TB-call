@@ -1,0 +1,44 @@
+---
+description: Деплой голосовых комнат — архив и команды для сервера
+alwaysApply: true
+---
+
+# Деплой toonbox.studio/call
+
+После значимых изменений в проекте **обязательно**:
+
+1. **Собрать архив** в корне проекта (команда ниже).
+2. **Сообщить пользователю**: имя файла `call-deploy.tar.gz`, команды распаковки и деплоя для SSH.
+
+Архив **не** включает: `node_modules`, `dist`, `.git`, `.dev.vars`, `.wrangler`, `.cursor`.
+
+## Команда сборки архива (локально, из корня проекта)
+
+```bash
+cd <корень-репозитория-call>
+rm -f call-deploy.tar.gz
+tar -czvf call-deploy.tar.gz \
+  --exclude=node_modules \
+  --exclude=dist \
+  --exclude=.git \
+  --exclude=.dev.vars \
+  --exclude=.wrangler \
+  --exclude=.cursor \
+  --exclude=call-deploy.tar.gz \
+  .
+```
+
+Пользователь **вручную** заливает `call-deploy.tar.gz` на сервер (scp/sftp/панель).
+
+## Команды на сервере (пользователь `mfcoin`, каталог приложения)
+
+Подставить путь, если отличается: `/var/www/mfcoin/data/www/toonbox.studio/call`
+
+```bash
+cd /var/www/mfcoin/data/www/toonbox.studio/call
+# положить call-deploy.tar.gz сюда (или в домашний каталог и scp)
+tar -xzvf call-deploy.tar.gz
+bash deploy.sh
+```
+
+Файл **`.dev.vars`** на сервере **не** перезаписывается архивом — секреты остаются. Если первый деплой — создать `.dev.vars` вручную рядом с `deploy.sh`.

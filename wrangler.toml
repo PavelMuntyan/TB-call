@@ -1,0 +1,13 @@
+name = "cf-voice-rooms-api"
+main = "worker/index.ts"
+compatibility_date = "2024-12-01"
+
+# Заполните после создания приложения в Dashboard → Realtime → Kit
+# и выдачи API Token с правами Realtime (Admin).
+[vars]
+CF_ACCOUNT_ID = "вставьте_account_id_сюда"
+RTK_APP_ID = "вставьте_app_id_сюда"
+RTK_PRESET_NAME = "group_call_host"
+
+# Секрет: wrangler secret put CF_API_TOKEN
+# CF_API_TOKEN — API Token с правом Realtime / Realtime Admin
